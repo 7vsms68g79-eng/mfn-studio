@@ -2,7 +2,7 @@
    Netz zuerst: ein hochgeladenes Update kommt sofort an.
    Ohne Netz: die zuletzt geladene Version aus dem Zwischenspeicher.
    Bilder und Inhalte liegen NICHT hier, sondern im Browser-Speicher (IndexedDB). */
-const CACHE="mfn-studio-2026.11.11-1";
+const CACHE="mfn-studio-2026.12.14-1";
 const CORE=["./","index.html","dunkel.html","manifest.webmanifest","favicon.ico","icons/icon-16.png","icons/icon-32.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})))).then(()=>self.skipWaiting()));
